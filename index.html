@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>University of Eastern Pangasinan</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">
+            <a href="index.html">University of Eastern Pangasinan</a>
+        </div>
+
+        <div class="menu-toggle">☰</div>
+        <ul id="menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#about">About</a></li>
+            <li><a href="programs.html">Programs</a></li>
+            <li><a href="news.html">News</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+    </nav>
+
+
+    <div class="hero">
+
+        <div class="slide active" style="background-image:url('images/uepbuil.jpg')"></div>
+
+        <div class="slide" style="background-image:url('images/uepn.jpg')"></div>
+
+        <div class="slide" style="background-image:url('images/uep2.jpg')"></div>
+
+
+        <div class="hero-content">
+            <h1>Welcome to Our University</h1>
+            <a href="programs.html"><button>Enroll Now</button></a>
+        </div>
+
+    </div>
+
+
+    <section id="about" style="padding: 40px; background-color: #ffffff;">
+
+        <div style="max-width: 1000px; margin: auto;">
+
+            <h2 style="text-align: center; color: maroon; margin-bottom: 20px;">
+                About Us
+            </h2>
+
+            <div style="margin: 30px 0; text-align: center;">
+
+                <video autoplay muted loop playsinline style="
+                     width: 70%;
+                     max-width: 600px;
+                      border-radius: 10px;
+                     box-shadow: 0 6px 15px rgba(0,0,0,0.2);
+                     ">
+
+                    <source src="vi/vid.mp4" type="video/mp4">
+                </video>
+
+            </div>
+             <p>
+                The University of Eastern Pangasinan (UEP) is a local higher education institution established in 2005
+                through a public-private partnership initiative led by the Municipality of Binalonan under the
+                leadership of Dr. Ramon V. Guico III.
+            </p>
+
+            <p>
+                From its humble beginnings in a small facility, the University has developed into a modern campus and
+                now serves thousands of students across various programs.
+            </p>
+
+            <p>
+                UEP is officially recognized by CHED and continues to provide quality education while promoting
+                innovation, research, and community engagement.
+            </p>
+
+            <div style="margin-top: 40px; padding: 20px; background-color: #f5f5f5; border-radius: 8px;">
+
+                <h3 style="color: maroon;">Mission</h3>
+                <p>
+                    University of Eastern Pangasinan exist to develop highly competent professionals and morally
+                    responsible individuals through innovations and industry-oriented instruction.
+                </p>
+
+                <h3 style="color: maroon; margin-top: 20px;">Vision</h3>
+                <p>
+                    University of Eastern Pangasinan is the best holistic higher education institution known to
+                    cultivate excellent and virtuous individuals.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+
+    <section id="contact" class="reveal">
+        <h2 style="text-align:center;margin-bottom:20px;">Contact Us</h2>
+
+        <form id="contactForm">
+            <input type="text" placeholder="Your Name" required>
+            <input type="email" placeholder="Email Address" required>
+            <textarea rows="4" placeholder="Your Message" required></textarea>
+            <button type="submit">Send Message</button>
+        </form>
+
+        <div class="contact-info">
+            <div class="contact-card">
+                <p>📍 Canarvacanan 2436 Binalonan, Philippines</p>
+                <p>📞 (075) 562 5874</p>
+                <p>
+                    📘
+                    <a href="https://www.facebook.com/UEPangBinalonan" target="_blank">
+                        Facebook Page
+                    </a>
+                </p>
+                <p>✉ registrar_uep@yahoo.com.ph</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 University of Eastern Pangasinan</p>
+    </footer>
+
+    <div id="successPopup" class="popup" style="display:none;">
+        <div class="popup-content">
+            <span class="check">✔</span>
+            <h3>Message Sent!</h3>
+            <p>Your message has been successfully sent.</p>
+            <button onclick="closePopup()">OK</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const menuBtn = document.querySelector(".menu-toggle");
+            const menu = document.getElementById("menu");
+
+            if (menuBtn && menu) {
+                menuBtn.addEventListener("click", function () {
+                    menu.classList.toggle("show");
+                });
+            }
+
+            const contactForm = document.getElementById("contactForm");
+            if (contactForm) {
+                contactForm.addEventListener("submit", function (e) {
+                    e.preventDefault();
+                    document.getElementById("successPopup").style.display = "flex";
+                    // form is NOT reset here so user input stays visible behind the popup
+                });
+            }
+
+            const slides = document.querySelectorAll(".slide");
+            if (slides.length > 0) {
+                let index = 0;
+                setInterval(() => {
+                    slides[index].classList.remove("active");
+                    index = (index + 1) % slides.length;
+                    slides[index].classList.add("active");
+                }, 4000);
+            }
+
+        });
+
+        function closePopup() {
+            document.getElementById("successPopup").style.display = "none";
+            document.getElementById("contactForm").reset(); // clears form only after OK is clicked
+        }
+    </script>
+
+</body>
+
+</html>

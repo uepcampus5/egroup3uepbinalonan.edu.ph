@@ -1,0 +1,518 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", "Poppins", Arial, sans-serif;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: #f8f5f5;
+    color: #333;
+    line-height: 1.6;
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    height: 100%;
+}
+
+nav {
+    position: fixed;
+    width: 100%;
+    top: 0;
+    background: #5d131c;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    z-index: 1000;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+}
+
+.logo {
+    font-size: 22px;
+    font-weight: bold;
+}
+
+nav ul {
+    display: flex;
+    gap: 25px;
+    list-style: none;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #f5d0d0;
+    transform: scale(1.05);
+}
+
+.menu-toggle {
+    display: none;
+    font-size: 25px;
+    cursor: pointer;
+}
+
+.hero {
+    height: 100vh;
+    overflow: hidden;
+    position: relative;
+}
+
+.slide {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background-size: cover;
+    background-position: center;
+    opacity: 0;
+    transition: 1s;
+}
+
+.slide.active {
+    opacity: 1;
+}
+
+.hero-content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    text-align: center;
+    color: white;
+    background: rgba(0, 0, 0, 0.5);
+    padding: 30px;
+    border-radius: 12px;
+}
+
+.hero-content h1 {
+    font-size: 48px;
+    margin-bottom: 20px;
+}
+
+.hero-content button {
+    padding: 12px 30px;
+    border: none;
+    background: #800020;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+.hero-content button:hover {
+    background: #a61c2d;
+    transform: scale(1.05);
+}
+
+section {
+    padding: 100px 8%;
+}
+
+section h2 {
+    text-align: center;
+    font-size: 28px;
+    font-weight: 700;
+    color: #6b0f1a;
+    margin-bottom: 30px;
+}
+
+.glass {
+    background: rgba(255, 255, 255, 0.75);
+    backdrop-filter: blur(10px);
+    border-radius: 12px;
+    padding: 30px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.15);
+    transition: 0.3s;
+}
+
+.glass:hover {
+    transform: translateY(-8px);
+}
+
+.announcement {
+    display: flex;
+    gap: 20px;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.announcement button {
+    padding: 10px 20px;
+    border: none;
+    background: #6b0f1a;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.announcement button:hover {
+    background: #a61c2d;
+}
+
+.events-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 30px;
+    justify-content: center;
+}
+
+#programs .event-card {
+    background: #fff;
+    border-radius: 16px;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    transition: 0.35s;
+    width: 260px;
+    text-align: center;
+}
+
+#programs .event-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+#programs .event-card h3 {
+    background: #fafafa;
+    padding: 16px;
+    font-size: 17px;
+    color: #6b0f1a;
+}
+
+#programs .event-card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 18px 35px rgba(0, 0, 0, 0.15);
+}
+
+#news .event-card {
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+    width: 320px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.08);
+    transition: 0.3s;
+}
+
+#news .event-card img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    display: block;
+    transition: 0.3s;
+}
+
+#news .event-card h3 {
+    font-size: 18px;
+    color: #6b0f1a;
+    padding: 15px 18px 5px;
+    transition: 0.3s;
+}
+
+#news .event-card p {
+    font-size: 14px;
+    color: #555;
+    padding: 0 18px 18px;
+}
+
+#news .event-card:hover {
+    transform: translateY(-12px);
+    box-shadow: 0 18px 35px rgba(0, 0, 0, 0.15);
+}
+
+#news .event-card:hover img {
+    transform: scale(1.05);
+}
+
+#news .event-card:hover h3 {
+    color: #800020;
+}
+
+form {
+    max-width: 500px;
+    margin: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+input,
+textarea {
+    padding: 12px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+}
+
+form button {
+    padding: 12px;
+    border: none;
+    background: #6b0f1a;
+    color: white;
+    border-radius: 6px;
+}
+
+.contact-info {
+    text-align: center;
+    margin-top: 30px;
+    line-height: 2;
+    font-size: 16px;
+}
+
+.contact-info a {
+    color: #6b0f1a;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.contact-info a:hover {
+    text-decoration: underline;
+}
+
+.popup {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+}
+
+.popup-content {
+    background: #fff;
+    padding: 35px 25px;
+    border-radius: 14px;
+    text-align: center;
+    width: 320px;
+    max-width: 90%;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.25);
+    animation: fadeIn 0.3s ease;
+    border-top: 6px solid #6b0f1a;
+}
+
+.popup-content .check {
+    font-size: 50px;
+    color: #6b0f1a;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.popup-content h3 {
+    font-size: 22px;
+    margin-bottom: 10px;
+    color: #6b0f1a;
+}
+
+.popup-content p {
+    font-size: 14px;
+    color: #555;
+    margin-bottom: 20px;
+}
+
+.popup-content button {
+    padding: 10px 25px;
+    border: none;
+    background: #6b0f1a;
+    color: white;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: 0.3s;
+}
+
+.popup-content button:hover {
+    background: #a61c2d;
+    transform: scale(1.05);
+}
+
+@keyframes fadeIn {
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+footer {
+    background: #5d131c;
+    color: white;
+    text-align: center;
+    padding: 20px;
+    margin-top: auto;
+}
+
+/* =====================
+   programs.html styles
+   ===================== */
+
+.programs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 30px;
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+.programs-grid .event-card {
+    text-align: center;
+    transition: transform 0.3s ease;
+}
+
+.programs-grid .event-card img {
+    width: 100%;
+    max-width: 200px;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 15px;
+    display: block;
+    margin: 0 auto;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.programs-grid .event-card h3 {
+    margin-top: 10px;
+    font-size: 16px;
+}
+
+.programs-grid .event-card:hover img {
+    transform: scale(1.08);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.25);
+}
+
+.programs-grid .event-card:hover {
+    transform: translateY(-5px);
+}
+
+/* =====================
+   news.html styles
+   ===================== */
+
+.news-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 20px;
+    padding: 20px;
+}
+
+.news-grid .event-card {
+    background: #fff;
+    border-radius: 10px;
+    overflow: hidden;
+    text-align: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.news-grid .event-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.4s ease;
+}
+
+.news-grid .event-card h3 {
+    padding: 15px;
+    font-size: 16px;
+}
+
+.news-grid .event-card:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+}
+
+.news-grid .event-card:hover img {
+    transform: scale(1.1);
+}
+
+/* =====================
+   Responsive
+   ===================== */
+
+@media (max-width: 768px) {
+
+    nav {
+        padding: 15px 20px;
+        z-index: 1000;
+    }
+
+    nav ul {
+        position: absolute;
+        top: 60px;
+        left: 0;
+        width: 100%;
+        background: #6b0f1a;
+        flex-direction: column;
+        display: none;
+        text-align: center;
+        padding: 20px;
+        z-index: 999;
+    }
+
+    nav ul.show {
+        display: flex;
+    }
+
+    .menu-toggle {
+        display: block;
+    }
+
+    .hero-content {
+        width: 90%;
+    }
+
+    .hero-content h1 {
+        font-size: 32px;
+    }
+
+    section {
+        padding: 70px 5%;
+    }
+
+    .events-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    #programs .event-card,
+    #news .event-card {
+        width: 90%;
+        max-width: 320px;
+    }
+
+    .events-container {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 30px;
+        justify-items: center;
+        max-width: 1000px;
+        margin: 0 auto;
+    }
+
+    .event-card {
+        text-align: center;
+    }
+
+    .event-card img {
+        width: 180px;
+        height: 130px;
+        object-fit: cover;
+        border-radius: 12px;
+    }
+}

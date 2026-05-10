@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Student</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav>
+
+        <div class="logo">
+            <a href="index.html">University of Eastern Pangasinan</a>
+        </div>
+
+        <div class="menu-toggle">☰</div>
+        <ul id="menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#about">About</a></li>
+            <li><a href="index.html#programs">Programs</a></li>
+            <li><a href="index.html#news">News</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+
+    </nav>
+
+    <section class="form-container reveal active">
+        <div class="glass-form">
+            <h2>New Student Enrollment</h2>
+            <p>Please fill out all required information accurately.</p>
+
+            <form id="enrollForm">
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" placeholder="Last Name, First Name, M.I." required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Birthday</label>
+                        <input type="date" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Gender</label>
+                        <select required>
+                            <option value="">Select</option>
+                            <option value="male">Male</option>
+                            <option value="female">Female</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Preferred Course</label>
+                    <select required>
+                        <option value="">Select a Program</option>
+                        <option value="it">Information Technology</option>
+                        <option value="engineering">Engineering</option>
+                        <option value="hm">Hospitality Management</option>
+                        <option value="criminology">Criminology</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Email Address</label>
+                    <input type="email" placeholder="example@email.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Home Address</label>
+                    <textarea rows="3" placeholder="Street, Barangay, City, Province"></textarea>
+                </div>
+
+                <button type="submit" class="submit-btn">Submit Application</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 University of Eastern Pangasinan</p>
+    </footer>
+
+    <div id="successPopup" class="popup">
+        <div class="popup-content">
+            <span class="check">✔</span>
+            <h3>Application Submitted!</h3>
+            <p>Your enrollment form has been successfully submitted.</p>
+            <button onclick="closePopup()">OK</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const menuBtn = document.querySelector(".menu-toggle");
+            const menu = document.getElementById("menu");
+
+            if (menuBtn && menu) {
+                menuBtn.addEventListener("click", function () {
+                    menu.classList.toggle("show");
+                });
+            }
+
+            const contactForm = document.getElementById("contactForm");
+            if (contactForm) {
+                contactForm.addEventListener("submit", function (e) {
+                    e.preventDefault();
+                    document.getElementById("successPopup").style.display = "flex";
+                    // form is NOT reset here so user input stays visible behind the popup
+                });
+            }
+
+            const enrollForm = document.getElementById("enrollForm");
+            if (enrollForm) {
+                enrollForm.addEventListener("submit", function (e) {
+                    e.preventDefault();
+                    document.getElementById("successPopup").style.display = "flex";
+                    // form is NOT reset here so user input stays visible behind the popup
+                });
+            }
+
+            const slides = document.querySelectorAll(".slide");
+            if (slides.length > 0) {
+                let index = 0;
+                setInterval(() => {
+                    slides[index].classList.remove("active");
+                    index = (index + 1) % slides.length;
+                    slides[index].classList.add("active");
+                }, 4000);
+            }
+
+            function reveal() {
+                let reveals = document.querySelectorAll(".reveal");
+
+                for (let i = 0; i < reveals.length; i++) {
+                    let windowHeight = window.innerHeight;
+                    let elementTop = reveals[i].getBoundingClientRect().top;
+
+                    if (elementTop < windowHeight - 100) {
+                        reveals[i].classList.add("active");
+                    }
+                }
+            }
+            window.addEventListener("scroll", reveal);
+
+        });
+
+        function closePopup() {
+            document.getElementById("successPopup").style.display = "none";
+            document.getElementById("enrollForm").reset(); // clears form only after OK is clicked
+        }
+    </script>
+
+</body>
+
+</html>

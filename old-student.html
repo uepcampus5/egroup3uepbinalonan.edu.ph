@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Old Student</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <nav>
+
+        <div class="logo">
+            <a href="index.html">University of Eastern Pangasinan</a>
+        </div>
+
+        <div class="menu-toggle">☰</div>
+        <ul id="menu">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="index.html#about">About</a></li>
+            <li><a href="index.html#programs">Programs</a></li>
+            <li><a href="index.html#news">News</a></li>
+            <li><a href="index.html#contact">Contact</a></li>
+        </ul>
+
+    </nav>
+
+    <section class="form-container reveal active">
+        <div class="glass-form">
+            <h2>Old Student Re-enrollment</h2>
+            <p>Welcome back! Please enter your details to continue.</p>
+
+            <form id="enrollForm">
+                <div class="form-group">
+                    <label>Student ID Number</label>
+                    <input type="text" placeholder="e.g. 2023-0001" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Full Name</label>
+                    <input type="text" placeholder="Last Name, First Name, M.I." required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Year Level</label>
+                        <select required>
+                            <option value="">Select Year</option>
+                            <option value="2">2nd Year</option>
+                            <option value="3">3rd Year</option>
+                            <option value="4">4th Year</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Semester</label>
+                        <select required>
+                            <option value="1">1st Semester</option>
+                            <option value="2">2nd Semester</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Course/Program</label>
+                    <input type="text" value="Current Program (Locked)" disabled style="background: #f0f0f0;">
+                </div>
+
+                <div class="form-group">
+                    <label>Has your address or contact info changed?</label>
+                    <select id="update-toggle" onchange="toggleUpdate()">
+                        <option value="no">No, same as before</option>
+                        <option value="yes">Yes, I need to update</option>
+                    </select>
+                </div>
+
+                <div id="update-section" style="display:none;">
+                    <div class="form-group">
+                        <label>New Contact Number</label>
+                        <input type="tel" placeholder="09123456789">
+                    </div>
+                </div>
+
+                <button type="submit" class="submit-btn">Submit Re-enrollment</button>
+            </form>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 University of Eastern Pangasinan</p>
+    </footer>
+
+    <div id="successPopup" class="popup">
+        <div class="popup-content">
+            <span class="check">✔</span>
+            <h3>Re-enrollment Submitted!</h3>
+            <p>Your information has been successfully updated.</p>
+            <button onclick="closePopup()">OK</button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const menuBtn = document.querySelector(".menu-toggle");
+            const menu = document.getElementById("menu");
+
+            if (menuBtn && menu) {
+                menuBtn.addEventListener("click", function () {
+                    menu.classList.toggle("show");
+                });
+            }
+
+            const contactForm = document.getElementById("contactForm");
+            if (contactForm) {
+                contactForm.addEventListener("submit", function (e) {
+                    e.preventDefault();
+                    document.getElementById("successPopup").style.display = "flex";
+                    // form is NOT reset here so user input stays visible behind the popup
+                });
+            }
+
+            const enrollForm = document.getElementById("enrollForm");
+            if (enrollForm) {
+                enrollForm.addEventListener("submit", function (e) {
+                    e.preventDefault();
+                    document.getElementById("successPopup").style.display = "flex";
+                    // form is NOT reset here so user input stays visible behind the popup
+                });
+            }
+
+            const slides = document.querySelectorAll(".slide");
+            if (slides.length > 0) {
+                let index = 0;
+                setInterval(() => {
+                    slides[index].classList.remove("active");
+                    index = (index + 1) % slides.length;
+                    slides[index].classList.add("active");
+                }, 4000);
+            }
+
+            function reveal() {
+                let reveals = document.querySelectorAll(".reveal");
+
+                for (let i = 0; i < reveals.length; i++) {
+                    let windowHeight = window.innerHeight;
+                    let elementTop = reveals[i].getBoundingClientRect().top;
+
+                    if (elementTop < windowHeight - 100) {
+                        reveals[i].classList.add("active");
+                    }
+                }
+            }
+            window.addEventListener("scroll", reveal);
+
+        });
+
+        function closePopup() {
+            document.getElementById("successPopup").style.display = "none";
+            document.getElementById("enrollForm").reset(); // clears form only after OK is clicked
+        }
+
+        function toggleUpdate() {
+            const val = document.getElementById("update-toggle").value;
+            document.getElementById("update-section").style.display = val === "yes" ? "block" : "none";
+        }
+    </script>
+
+</body>
+
+</html>
